@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAPI Comprovantes - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="bi bi-receipt"></i>
+                <h1>ZAPI Comprovantes</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="bi bi-graph-up"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-page="comprovantes">
+                    <i class="bi bi-file-pdf"></i> Comprovantes
+                </a>
+                <a href="#" class="nav-item" data-page="usuarios">
+                    <i class="bi bi-people"></i> Usuários
+                </a>
+                <a href="#" class="nav-item" data-page="upload">
+                    <i class="bi bi-cloud-upload"></i> Upload
+                </a>
+                <a href="#" class="nav-item" data-page="relatorios">
+                    <i class="bi bi-bar-chart"></i> Relatórios
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <h2 id="page-title">Dashboard</h2>
+                    <div class="header-actions">
+                        <button class="btn-refresh" id="btn-refresh">
+                            <i class="bi bi-arrow-clockwise"></i> Atualizar
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Pages Container -->
+            <div class="pages-container">
+                <!-- Dashboard Page -->
+                <div class="page active" id="page-dashboard">
+                    <div class="dashboard-grid">
+                        <div class="card stat-card">
+                            <div class="stat-icon blue">
+                                <i class="bi bi-file-pdf"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Total de Comprovantes</h3>
+                                <p class="stat-value" id="stat-total-comprovantes">0</p>
+                            </div>
+                        </div>
+
+                        <div class="card stat-card">
+                            <div class="stat-icon green">
+                                <i class="bi bi-cash-coin"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Valor Total</h3>
+                                <p class="stat-value" id="stat-total-valor">R$ 0,00</p>
+                            </div>
+                        </div>
+
+                        <div class="card stat-card">
+                            <div class="stat-icon purple">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Processados</h3>
+                                <p class="stat-value" id="stat-processados">0</p>
+                            </div>
+                        </div>
+
+                        <div class="card stat-card">
+                            <div class="stat-icon orange">
+                                <i class="bi bi-exclamation-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Erros</h3>
+                                <p class="stat-value" id="stat-erros">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Últimos Comprovantes Processados</h3>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Arquivo</th>
+                                        <th>Usuário</th>
+                                        <th>Valor</th>
+                                        <th>Data</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-comprovantes">
+                                    <tr>
+                                        <td colspan="6" class="text-center">Carregando...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comprovantes Page -->
+                <div class="page" id="page-comprovantes">
+                    <div class="page-header">
+                        <div>
+                            <h2>Comprovantes</h2>
+                            <p class="text-muted">Gerenciamento de todos os comprovantes processados</p>
+                        </div>
+                        <div class="filters">
+                            <input type="text" id="filter-usuario" placeholder="Filtrar por usuário...">
+                            <select id="filter-status">
+                                <option value="">Todos os Status</option>
+                                <option value="concluído">Concluído</option>
+                                <option value="processando">Processando</option>
+                                <option value="erro">Erro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Arquivo</th>
+                                        <th>Usuário</th>
+                                        <th>Valor</th>
+                                        <th>Data</th>
+                                        <th>Tipo</th>
+                                        <th>Status</th>
+                                        <th>Processado em</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="comprovantes-list">
+                                    <tr>
+                                        <td colspan="9" class="text-center">Carregando...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Usuários Page -->
+                <div class="page" id="page-usuarios">
+                    <div class="page-header">
+                        <h2>Usuários</h2>
+                        <p class="text-muted">Resumo de comprovantes por usuário</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Telefone</th>
+                                        <th>Comprovantes</th>
+                                        <th>Valor Total</th>
+                                        <th>Última Atualização</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usuarios-list">
+                                    <tr>
+                                        <td colspan="5" class="text-center">Carregando...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Page -->
+                <div class="page" id="page-upload">
+                    <div class="page-header">
+                        <h2>Upload Manual</h2>
+                        <p class="text-muted">Envie comprovantes para processar</p>
+                    </div>
+
+                    <div class="card upload-card">
+                        <form id="upload-form">
+                            <div class="upload-zone" id="upload-zone">
+                                <i class="bi bi-cloud-arrow-up"></i>
+                                <h3>Arraste comprovantes aqui</h3>
+                                <p>ou clique para selecionar arquivos</p>
+                                <input type="file" id="file-input" multiple accept=".pdf,.png,.jpg,.jpeg" hidden>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="upload-phone">Telefone do Usuário *</label>
+                                <input type="text" id="upload-phone" placeholder="Ex: 5585987654321" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="upload-name">Nome do Usuário</label>
+                                <input type="text" id="upload-name" placeholder="Opcional">
+                            </div>
+
+                            <button type="submit" class="btn-primary">Processar Comprovantes</button>
+                        </form>
+
+                        <div id="upload-progress" class="upload-progress" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <p id="progress-text">Processando...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relatórios Page -->
+                <div class="page" id="page-relatorios">
+                    <div class="page-header">
+                        <h2>Relatórios</h2>
+                        <p class="text-muted">Gere e exporte relatórios</p>
+                    </div>
+
+                    <div class="grid">
+                        <div class="card">
+                            <h3>Gerar Relatório</h3>
+                            <div class="form-group">
+                                <label for="relatorio-phone">Telefone do Usuário *</label>
+                                <input type="text" id="relatorio-phone" placeholder="Ex: 5585987654321">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="relatorio-format">Formato *</label>
+                                <select id="relatorio-format">
+                                    <option value="json">JSON</option>
+                                    <option value="csv">CSV</option>
+                                    <option value="pdf">PDF</option>
+                                </select>
+                            </div>
+
+                            <button class="btn-primary" id="btn-gerar-relatorio">Gerar Relatório</button>
+                        </div>
+
+                        <div class="card">
+                            <h3>Enviar via WhatsApp</h3>
+                            <div class="form-group">
+                                <label for="whatsapp-phone">Telefone do Usuário *</label>
+                                <input type="text" id="whatsapp-phone" placeholder="Ex: 5585987654321">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="whatsapp-format">Formato *</label>
+                                <select id="whatsapp-format">
+                                    <option value="resumo">Resumo</option>
+                                    <option value="detalhado">Detalhado</option>
+                                </select>
+                            </div>
+
+                            <button class="btn-primary" id="btn-enviar-whatsapp">Enviar via WhatsApp</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Detalhes -->
+    <div class="modal" id="modal-detalhes">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>Detalhes do Comprovante</h2>
+            <div id="modal-body">
+                <!-- Conteúdo carregado dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
